@@ -21,7 +21,7 @@ export function chaosActive(testInfo: TestInfo, rate = RATE) {
 export async function maybeFlakeOn(locator: Locator, testInfo: TestInfo, rate = RATE) {
   if (chaosActive(testInfo, rate)) {
     testInfo.annotations.push({ type: 'chaos', description: 'simulated race condition on first attempt' });
-    await expect(locator, 'element did not settle in time').toBeVisible({ timeout: 1 });
+    await waitForSettledRender(locator, 'element did not settle in time');
   }
 }
 
@@ -29,8 +29,13 @@ export async function maybeFlakeOn(locator: Locator, testInfo: TestInfo, rate = 
 export async function maybeFlakeText(locator: Locator, text: string | RegExp, testInfo: TestInfo, rate = RATE) {
   if (chaosActive(testInfo, rate)) {
     testInfo.annotations.push({ type: 'chaos', description: 'simulated slow render on first attempt' });
-    await expect(locator).toHaveText(text, { timeout: 1 });
+    await waitForSettledRender(locator, `text did not settle in time (expected ${text})`);
   }
+}
+
+// A tiny timeout on an assertion that already holds passes at once, so chaos waits on a render marker the app never sets.
+async function waitForSettledRender(locator: Locator, message: string) {
+  await expect(locator.page().locator('[data-render-settled="true"]'), message).toBeVisible({ timeout: 1500 });
 }
 
 /** Fails the first attempt some of the time by waiting for a network response that will not arrive in time. */

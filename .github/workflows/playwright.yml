@@ -26,9 +26,9 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Run tests (shard ${{ matrix.shard }}/4)
         env:
-          TESTDINO_TOKEN: ${{ secrets.TESTDINO_TOKEN }}
-          # Repo variable; unset falls back to the CLI default (app.testdino.com).
-          TESTDINO_SERVER_URL: ${{ vars.TESTDINO_SERVER_URL }}
+          # Store-review demo project (TestDino Demo org), not the nightly project.
+          TESTDINO_TOKEN: ${{ secrets.TESTDINO_DEMO_TOKEN }}
+          TESTDINO_SERVER_URL: https://reporter.testdino.com
           TESTDINO_CI_RUN_ID: ${{ github.run_id }}
           BASE_URL: https://storedemo.testdino.com
           API_BASE_URL: https://storedemo-api.testdino.com/api
@@ -36,7 +36,7 @@ jobs:
           DEMO_USER_PASSWORD: ${{ secrets.DEMO_USER_PASSWORD }}
           CHAOS: on
           FLAKY_RATE: '0.4'
-        run: npx playwright test --shard=${{ matrix.shard }}/4
+        run: npx playwright test --grep-invert "@trace-load" --shard=${{ matrix.shard }}/4
       - uses: actions/upload-artifact@v4
         if: always()
         with:

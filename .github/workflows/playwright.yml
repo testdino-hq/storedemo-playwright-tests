@@ -30,6 +30,8 @@ jobs:
           TESTDINO_TOKEN: ${{ secrets.TESTDINO_DEMO_TOKEN }}
           TESTDINO_SERVER_URL: https://reporter.testdino.com
           TESTDINO_CI_RUN_ID: ${{ github.run_id }}
+          # Demo runs show the commit's own author (the demo identity), not whoever triggered the workflow.
+          TESTDINO_DISABLE_GITHUB_AUTHOR_LOOKUP: '1'
           BASE_URL: https://storedemo.testdino.com
           API_BASE_URL: https://storedemo-api.testdino.com/api
           DEMO_USER_EMAIL: ${{ secrets.DEMO_USER_EMAIL }}

@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect } from '@testdino/playwright/sentry';
 import { ApiClient, provisionUser } from '../../src/utils/api-client';
 import { DEMO_USER, newUser } from '../../src/data/users';
 import { ADDRESSES } from '../../src/data/addresses';

@@ -13,7 +13,8 @@
       "@pages/*": ["src/pages/*"],
       "@fixtures/*": ["src/fixtures/*"],
       "@data/*": ["src/data/*"],
-      "@utils/*": ["src/utils/*"]
+      "@utils/*": ["src/utils/*"],
+      "@testdino/playwright/sentry": ["node_modules/@testdino/playwright/dist/sentry/index"]
     }
   },
   "include": ["src/**/*.ts", "tests/**/*.ts", "playwright.config.ts"]

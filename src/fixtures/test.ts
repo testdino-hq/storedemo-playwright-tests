@@ -1,4 +1,5 @@
-import { test as base, expect, Page, BrowserContext } from '@playwright/test';
+import { Page, BrowserContext } from '@playwright/test';
+import { test as base, expect } from '@testdino/playwright/sentry';
 import path from 'path';
 import fs from 'fs';
 import { HomePage, AllProductsPage, ProductDetailPage, CartPage, WishlistPage, LoginPage, SignupPage, CheckoutPage, OrderDetailPage, AccountPage, ContactUsPage, Header, Footer, CartDrawer } from '../pages';

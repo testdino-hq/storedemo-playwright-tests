@@ -37,7 +37,7 @@ export default defineConfig({
   forbidOnly: isCI,
   retries: 1,
   workers: process.env.CI ? 4 : undefined,
-  reporter: 'html',
+  reporter: process.env.CI ? 'blob' : 'html',
   timeout: 25 * 1000,
   expect: { timeout: 5 * 1000 },
   outputDir: 'test-results',
